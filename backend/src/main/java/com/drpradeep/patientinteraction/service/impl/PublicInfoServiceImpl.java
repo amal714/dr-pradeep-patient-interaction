@@ -15,14 +15,14 @@ public class PublicInfoServiceImpl implements PublicInfoService {
     @Override
     public DoctorInfoResponse getDoctorInfo() {
         List<String> degrees = Arrays.asList(
-                "MBBS - Govt Medical College",
-                "MD (General Medicine) - Govt Medical College",
-                "DM (Nephrology) - Govt Medical College"
+                "MBBS - Govt Medical College Calicut",
+                "MD (General Medicine) - Govt Medical College Calicut",
+                "DM (Nephrology) - Govt Medical College Calicut"
         );
 
-        String educationSummary = "Alumnus of Government Medical College for all 3 degrees (MBBS, MD, DM Nephrology), demonstrating rigorous clinical training and academic excellence at premier government institutions.";
+        String educationSummary = "Completed all 3 degrees (MBBS, MD General Medicine, DM Nephrology) at Government Medical College Calicut, demonstrating rigorous clinical training and academic excellence at premier government institutions.";
 
-        String bio = "Dr. Pradeep V.R. is a renowned Consultant Nephrologist dedicated to providing compassionate, evidence-based kidney care. With comprehensive training from premier Government Medical Colleges, he specializes in managing complex renal diseases, acute kidney injury, chronic kidney disease (CKD), glomerular disorders, hypertension, and dialysis management.";
+        String bio = "Dr. Pradeep V.R. is a renowned Consultant Nephrologist dedicated to providing compassionate, evidence-based kidney care. With comprehensive training from Government Medical College Calicut, he specializes in managing complex renal diseases, acute kidney injury, chronic kidney disease (CKD), glomerular disorders, hypertension, and dialysis management.";
 
         List<String> areasOfExpertise = Arrays.asList(
                 "Chronic Kidney Disease (CKD) Management",

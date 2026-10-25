@@ -53,7 +53,7 @@ export const Navbar: React.FC<Props> = ({ activeTab, setActiveTab }) => {
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-1 font-medium">
-                MBBS, MD, DM (Nephrology) • Alumnus Govt Medical College
+                MBBS, MD, DM (Nephrology) • Govt Medical College Calicut
               </p>
             </div>
           </div>

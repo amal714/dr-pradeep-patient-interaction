@@ -27,7 +27,7 @@ export const Footer: React.FC<Props> = ({ setActiveTab }) => {
             </p>
             <div className="flex items-center space-x-2 text-xs text-slate-400 bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 w-fit">
               <Award className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Alumnus of Government Medical College for MBBS, MD &amp; DM (Nephrology)</span>
+              <span>Govt Medical College Calicut for MBBS, MD &amp; DM (Nephrology)</span>
             </div>
             <div className="pt-2">
               <a

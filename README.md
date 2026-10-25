@@ -8,10 +8,10 @@ A dedicated patient interaction and practice management platform for **Dr. Prade
 
 - **Specialty:** Consultant Nephrologist (Kidney Specialist)
 - **Academic Qualifications:**
-  - **MBBS** — Government Medical College
-  - **MD (General Medicine)** — Government Medical College
-  - **DM (Nephrology)** — Government Medical College
-  *(Alumnus of Government Medical College for all 3 degrees)*
+  - **MBBS** — Government Medical College Calicut
+  - **MD (General Medicine)** — Government Medical College Calicut
+  - **DM (Nephrology)** — Government Medical College Calicut
+  *(All 3 degrees from Government Medical College Calicut)*
 - **Primary Clinical Practice:**
   - **Aster MIMS Kannur (Primary Centre):** Chala East, Kannur, Kerala (+91 497 662 1000 / 282 5555)
   - **HNC Hospitals (Weekly Schedule):** Mattannur / Kuthuparamba, Kannur

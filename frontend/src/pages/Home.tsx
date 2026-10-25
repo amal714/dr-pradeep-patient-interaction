@@ -119,7 +119,7 @@ export const Home: React.FC<Props> = ({ setActiveTab }) => {
                 <strong className="text-white">MBBS • MD (General Medicine) • DM (Nephrology)</strong>
               </p>
               <p className="text-xs text-amber-300/90 font-medium">
-                ★ Alumnus of Government Medical College for all 3 degrees
+                ★ Govt Medical College Calicut for all 3 degrees (MBBS, MD, DM)
               </p>
             </div>
 
@@ -216,12 +216,13 @@ export const Home: React.FC<Props> = ({ setActiveTab }) => {
               Doctor Background &amp; Training
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-              Rigorous Training at Premier Government Medical Colleges
+              Comprehensive Training at Govt Medical College Calicut
             </h2>
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-              Dr. Pradeep V.R. is an alumnus of Government Medical College for all three of his medical degrees: 
-              <strong className="text-slate-900"> MBBS, MD (General Medicine), and DM (Nephrology)</strong>. 
-              This foundational tenure at government tertiary care hospitals equipped him with deep expertise in managing the full spectrum of complex kidney disorders, hemodialysis, and emergency nephrology care.
+              Dr. Pradeep V.R. completed all three of his medical degrees —
+              <strong className="text-slate-900"> MBBS, MD (General Medicine), and DM (Nephrology)</strong> — at 
+              <strong className="text-slate-900"> Government Medical College Calicut</strong>.
+              This rigorous tenure at North Kerala's premier tertiary care institution equipped him with deep expertise in managing complex renal diseases, hemodialysis, and emergency nephrology care.
             </p>
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
               He is committed to guiding patients with transparent, evidence-based recommendations, ensuring that each patient and family understands their kidney condition and treatment pathways.
@@ -232,22 +233,22 @@ export const Home: React.FC<Props> = ({ setActiveTab }) => {
             <div className="flex items-center space-x-3">
               <Shield className="w-8 h-8 text-teal-600" />
               <div>
-                <h4 className="font-bold text-slate-900 text-sm">Triple Govt Alumnus</h4>
-                <p className="text-xs text-slate-500">Government Medical College</p>
+                <h4 className="font-bold text-slate-900 text-sm">Govt Medical College Calicut</h4>
+                <p className="text-xs text-slate-500">All 3 Degrees</p>
               </div>
             </div>
             <ul className="text-xs text-slate-700 space-y-2.5 font-medium">
               <li className="flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>MBBS — Govt Medical College</span>
+                <span>MBBS — Govt Medical College Calicut</span>
               </li>
               <li className="flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>MD General Medicine — Govt Medical College</span>
+                <span>MD General Medicine — Govt Medical College Calicut</span>
               </li>
               <li className="flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>DM Nephrology — Govt Medical College</span>
+                <span>DM Nephrology — Govt Medical College Calicut</span>
               </li>
             </ul>
           </div>

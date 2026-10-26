@@ -26,6 +26,26 @@ public class CacheIntegrationTest {
     @Autowired
     private DoctorService doctorService;
 
+    @Autowired
+    private RedisCacheConfig redisCacheConfig;
+
+    @Test
+    @DisplayName("Verify cache error handler gracefully handles Redis connection failures without throwing exception")
+    void testCacheErrorHandlerResilience() {
+        org.springframework.cache.interceptor.CacheErrorHandler errorHandler = redisCacheConfig.errorHandler();
+        assertThat(errorHandler).isNotNull();
+
+        // Simulating a Redis connection error on get/put/evict/clear should not throw runtime exceptions
+        RuntimeException simulatedRedisError = new RuntimeException("Unable to connect to Redis: connection refused");
+
+        org.junit.jupiter.api.Assertions.assertDoesNotThrow(() -> {
+            errorHandler.handleCacheGetError(simulatedRedisError, null, "testKey");
+            errorHandler.handleCachePutError(simulatedRedisError, null, "testKey", "testValue");
+            errorHandler.handleCacheEvictError(simulatedRedisError, null, "testKey");
+            errorHandler.handleCacheClearError(simulatedRedisError, null);
+        });
+    }
+
     @Test
     @DisplayName("Verify doctor info is cached in CacheManager on first call")
     void testDoctorInfoCaching() {

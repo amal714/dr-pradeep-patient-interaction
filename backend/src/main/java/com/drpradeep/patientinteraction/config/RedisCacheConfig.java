@@ -4,8 +4,13 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.jsontype.impl.LaissezFaireSubTypeValidator;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.cache.Cache;
+import org.springframework.cache.annotation.CachingConfigurer;
 import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.cache.interceptor.CacheErrorHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
@@ -21,12 +26,43 @@ import java.util.Map;
 
 @Configuration
 @EnableCaching
-public class RedisCacheConfig {
+public class RedisCacheConfig implements CachingConfigurer {
+
+    private static final Logger logger = LoggerFactory.getLogger(RedisCacheConfig.class);
 
     public static final String CACHE_DOCTOR_INFO = "doctorInfo";
     public static final String CACHE_DOCTOR_STATS = "doctorStats";
     public static final String CACHE_PATIENT_QUERIES = "patientQueries";
     public static final String CACHE_SINGLE_QUERY = "singleQuery";
+
+    @Override
+    public CacheErrorHandler errorHandler() {
+        return new CacheErrorHandler() {
+            @Override
+            public void handleCacheGetError(RuntimeException exception, Cache cache, Object key) {
+                logger.warn("Redis cache GET failed for key '{}' in cache '{}'. Falling back to database: {}",
+                        key, cache != null ? cache.getName() : "unknown", exception.getMessage());
+            }
+
+            @Override
+            public void handleCachePutError(RuntimeException exception, Cache cache, Object key, Object value) {
+                logger.warn("Redis cache PUT failed for key '{}' in cache '{}'. Proceeding without caching: {}",
+                        key, cache != null ? cache.getName() : "unknown", exception.getMessage());
+            }
+
+            @Override
+            public void handleCacheEvictError(RuntimeException exception, Cache cache, Object key) {
+                logger.warn("Redis cache EVICT failed for key '{}' in cache '{}'. Proceeding: {}",
+                        key, cache != null ? cache.getName() : "unknown", exception.getMessage());
+            }
+
+            @Override
+            public void handleCacheClearError(RuntimeException exception, Cache cache) {
+                logger.warn("Redis cache CLEAR failed for cache '{}'. Proceeding: {}",
+                        cache != null ? cache.getName() : "unknown", exception.getMessage());
+            }
+        };
+    }
 
     @Bean
     @ConditionalOnProperty(name = "spring.cache.type", havingValue = "redis")

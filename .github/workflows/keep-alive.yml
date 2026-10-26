@@ -1,0 +1,22 @@
+name: Keep-Alive Ping
+
+on:
+  schedule:
+    # Trigger every 14 minutes to prevent Render free instance idle sleep
+    - cron: '*/14 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-backend:
+    name: Ping Health Endpoint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Backend
+        run: |
+          BACKEND_URL="${{ secrets.BACKEND_API_URL }}"
+          if [ -n "$BACKEND_URL" ]; then
+            echo "Pinging $BACKEND_URL..."
+            curl -s -f "$BACKEND_URL/api/public/doctor-info" > /dev/null || echo "Ping failed or server waking up"
+          else
+            echo "No BACKEND_API_URL secret defined yet. Skipping ping."
+          fi

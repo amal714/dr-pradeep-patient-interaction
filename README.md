@@ -53,6 +53,7 @@ A dedicated patient interaction and practice management platform for **Dr. Prade
 | Layer | Technologies |
 | :--- | :--- |
 | **Backend** | Spring Boot 3.3.4, Java 17, Spring Data JPA, Spring Security 6, JJWT 0.12.6, SpringDoc OpenAPI 2.6 |
+| **Caching Layer** | Redis 7 (Production / Docker) / In-Memory Cache (Local Dev & Test) via Spring Cache |
 | **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, Lucide Icons, Axios |
 | **Database** | In-Memory H2 (Local dev & test) / PostgreSQL 16 (Production & Docker) |
 | **DevOps / CI/CD** | GitHub Actions (`.github/workflows/ci-cd.yml`), Docker multi-stage builds, Docker Compose |

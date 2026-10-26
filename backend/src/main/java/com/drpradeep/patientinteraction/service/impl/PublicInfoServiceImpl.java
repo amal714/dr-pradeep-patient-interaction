@@ -1,8 +1,10 @@
 package com.drpradeep.patientinteraction.service.impl;
 
+import com.drpradeep.patientinteraction.config.RedisCacheConfig;
 import com.drpradeep.patientinteraction.dto.CenterInfoDto;
 import com.drpradeep.patientinteraction.dto.DoctorInfoResponse;
 import com.drpradeep.patientinteraction.service.PublicInfoService;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
@@ -13,6 +15,7 @@ import java.util.List;
 public class PublicInfoServiceImpl implements PublicInfoService {
 
     @Override
+    @Cacheable(value = RedisCacheConfig.CACHE_DOCTOR_INFO, key = "'public_doctor_profile'")
     public DoctorInfoResponse getDoctorInfo() {
         List<String> degrees = Arrays.asList(
                 "MBBS - Govt Medical College Calicut",

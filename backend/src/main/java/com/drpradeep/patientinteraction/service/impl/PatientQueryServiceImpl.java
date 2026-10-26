@@ -1,5 +1,6 @@
 package com.drpradeep.patientinteraction.service.impl;
 
+import com.drpradeep.patientinteraction.config.RedisCacheConfig;
 import com.drpradeep.patientinteraction.dto.PatientQueryDto;
 import com.drpradeep.patientinteraction.dto.QueryResponseDto;
 import com.drpradeep.patientinteraction.dto.QuerySubmitRequest;
@@ -12,6 +13,9 @@ import com.drpradeep.patientinteraction.repository.PatientQueryRepository;
 import com.drpradeep.patientinteraction.service.PatientQueryService;
 import com.drpradeep.patientinteraction.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +36,10 @@ public class PatientQueryServiceImpl implements PatientQueryService {
 
     @Override
     @Transactional
+    @Caching(evict = {
+        @CacheEvict(value = RedisCacheConfig.CACHE_PATIENT_QUERIES, allEntries = true),
+        @CacheEvict(value = RedisCacheConfig.CACHE_DOCTOR_STATS, allEntries = true)
+    })
     public PatientQueryDto submitQuery(QuerySubmitRequest request) {
         User currentUser = userService.getCurrentUser();
         if (currentUser.getRole() != Role.ROLE_PATIENT) {
@@ -59,6 +67,7 @@ public class PatientQueryServiceImpl implements PatientQueryService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = RedisCacheConfig.CACHE_SINGLE_QUERY, key = "'query_' + #queryId")
     public PatientQueryDto getQueryById(Long queryId) {
         PatientQuery query = queryRepository.findById(queryId)
                 .orElseThrow(() -> new ResourceNotFoundException("Patient query not found with id: " + queryId));

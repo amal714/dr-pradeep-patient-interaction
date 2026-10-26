@@ -1,5 +1,6 @@
 package com.drpradeep.patientinteraction.service.impl;
 
+import com.drpradeep.patientinteraction.config.RedisCacheConfig;
 import com.drpradeep.patientinteraction.dto.DoctorReplyRequest;
 import com.drpradeep.patientinteraction.dto.DoctorStatsDto;
 import com.drpradeep.patientinteraction.dto.PatientQueryDto;
@@ -18,6 +19,9 @@ import com.drpradeep.patientinteraction.service.DoctorService;
 import com.drpradeep.patientinteraction.service.PatientQueryService;
 import com.drpradeep.patientinteraction.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -60,6 +64,11 @@ public class DoctorServiceImpl implements DoctorService {
 
     @Override
     @Transactional
+    @Caching(evict = {
+        @CacheEvict(value = RedisCacheConfig.CACHE_DOCTOR_STATS, allEntries = true),
+        @CacheEvict(value = RedisCacheConfig.CACHE_PATIENT_QUERIES, allEntries = true),
+        @CacheEvict(value = RedisCacheConfig.CACHE_SINGLE_QUERY, allEntries = true)
+    })
     public PatientQueryDto respondToQuery(Long queryId, DoctorReplyRequest request) {
         User doctor = userService.getCurrentUser();
         if (doctor.getRole() != Role.ROLE_DOCTOR_ADMIN) {
@@ -86,6 +95,7 @@ public class DoctorServiceImpl implements DoctorService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = RedisCacheConfig.CACHE_DOCTOR_STATS, key = "'overview_stats'")
     public DoctorStatsDto getStats() {
         long totalPatients = userRepository.countByRole(Role.ROLE_PATIENT);
         long pending = queryRepository.countByStatus(QueryStatus.PENDING);

@@ -1,5 +1,6 @@
 package com.drpradeep.patientinteraction.service.impl;
 
+import com.drpradeep.patientinteraction.config.RedisCacheConfig;
 import com.drpradeep.patientinteraction.dto.AuthResponse;
 import com.drpradeep.patientinteraction.dto.LoginRequest;
 import com.drpradeep.patientinteraction.dto.RegisterRequest;
@@ -12,6 +13,7 @@ import com.drpradeep.patientinteraction.security.JwtUtils;
 import com.drpradeep.patientinteraction.security.UserDetailsImpl;
 import com.drpradeep.patientinteraction.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -41,6 +43,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
+    @CacheEvict(value = RedisCacheConfig.CACHE_DOCTOR_STATS, allEntries = true)
     public AuthResponse registerPatient(RegisterRequest request) {
         if (!request.getPassword().equals(request.getConfirmPassword())) {
             throw new BadRequestException("Passwords do not match");

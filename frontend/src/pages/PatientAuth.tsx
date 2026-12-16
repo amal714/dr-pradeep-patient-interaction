@@ -84,36 +84,49 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-12">
-      {/* Header */}
-      <div className="text-center mb-8 space-y-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
-          Patient Interaction Portal
-        </span>
-        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-          Consult With Dr. Pradeep V.R.
-        </h1>
-        <p className="text-sm text-slate-600">
+    <div className="max-w-2xl mx-auto px-4 py-8 sm:py-12 pb-28 sm:pb-16">
+      {/* Header with Doctor Micro-Badge */}
+      <div className="text-center mb-8 space-y-3">
+        <div className="inline-flex items-center space-x-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 px-3.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+          <span>Direct Patient Interaction Portal</span>
+        </div>
+
+        <div className="flex items-center justify-center space-x-3 pt-1">
+          <img
+            src="/dr-pradeep.jpg"
+            alt="Dr. Pradeep V.R."
+            className="w-12 h-12 rounded-full object-cover object-top border-2 border-emerald-400 shadow-md shadow-emerald-500/20"
+          />
+          <div className="text-left">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-none">
+              Dr. Pradeep V.R.
+            </h1>
+            <p className="text-xs text-emerald-300 font-medium mt-1">Consultant Nephrologist • Aster MIMS Kannur</p>
+          </div>
+        </div>
+
+        <p className="text-sm text-slate-300 max-w-lg mx-auto">
           {mode === 'login'
-            ? 'Sign in using your mobile number and password to view doctor advice or submit new queries.'
+            ? 'Sign in using your mobile number and password to view doctor advice or submit new clinical queries.'
             : 'Register your details once to initiate interaction and submit health queries.'}
         </p>
       </div>
 
       {/* Main card */}
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+      <div className="bg-forest-900/85 rounded-3xl border border-emerald-500/30 shadow-2xl overflow-hidden backdrop-blur-xl">
         {/* Toggle tabs */}
-        <div className="flex border-b border-slate-200 bg-slate-50/70 p-1.5">
+        <div className="flex border-b border-emerald-900/50 bg-forest-950/70 p-1.5">
           <button
             type="button"
             onClick={() => {
               setMode('login');
               setError(null);
             }}
-            className={`flex-1 py-3 text-sm font-semibold rounded-2xl transition ${
+            className={`flex-1 py-3 text-xs sm:text-sm font-bold rounded-2xl transition ${
               mode === 'login'
-                ? 'bg-white text-teal-700 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             Existing Patient Login
@@ -124,10 +137,10 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
               setMode('register');
               setError(null);
             }}
-            className={`flex-1 py-3 text-sm font-semibold rounded-2xl transition ${
+            className={`flex-1 py-3 text-xs sm:text-sm font-bold rounded-2xl transition ${
               mode === 'register'
-                ? 'bg-white text-teal-700 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                : 'text-slate-300 hover:text-white'
             }`}
           >
             New Patient Registration
@@ -140,13 +153,13 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
 
           {/* Feedback messages */}
           {error && (
-            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">
+            <div className="p-4 rounded-2xl bg-rose-950/80 border border-rose-500/50 text-rose-200 text-sm">
               {error}
             </div>
           )}
           {successMsg && (
-            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center space-x-2">
-              <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0" />
+            <div className="p-4 rounded-2xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-sm flex items-center space-x-2">
+              <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
               <span>{successMsg}</span>
             </div>
           )}
@@ -155,7 +168,7 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
           {mode === 'login' ? (
             <form onSubmit={handleLogin} className="space-y-5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1.5 font-mono">
                   Mobile Number (10 Digits)
                 </label>
                 <div className="relative">
@@ -167,13 +180,13 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
                     maxLength={10}
                     value={loginMobile}
                     onChange={(e) => setLoginMobile(e.target.value.replace(/\D/g, ''))}
-                    className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                    className="w-full pl-11 pr-4 py-3 bg-forest-950/90 border border-emerald-500/30 rounded-2xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1.5 font-mono">
                   Password
                 </label>
                 <div className="relative">
@@ -184,10 +197,10 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
                     placeholder="Enter your password"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                    className="w-full pl-11 pr-4 py-3 bg-forest-950/90 border border-emerald-500/30 rounded-2xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
                   />
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-slate-400 mt-1.5">
                   Forgot password? Please contact the clinic administration or Dr. Pradeep's desk to reset.
                 </p>
               </div>
@@ -195,7 +208,7 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md shadow-teal-600/20 hover:shadow-lg transition flex items-center justify-center space-x-2 text-sm disabled:opacity-50"
+                className="w-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold py-3.5 px-4 rounded-2xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition flex items-center justify-center space-x-2 text-sm disabled:opacity-50"
               >
                 <span>{isSubmitting ? 'Signing In...' : 'Sign In to Patient Portal'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -205,7 +218,7 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
             /* REGISTRATION FORM */
             <form onSubmit={handleRegister} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1.5 font-mono">
                   Patient Full Name *
                 </label>
                 <div className="relative">
@@ -216,15 +229,15 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
                     placeholder="Full name as in hospital records"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                    className="w-full pl-11 pr-4 py-3 bg-forest-950/90 border border-emerald-500/30 rounded-2xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                    Mobile Number * (Used for Login)
+                  <label className="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1.5 font-mono">
+                    Mobile Number * (For Login)
                   </label>
                   <div className="relative">
                     <Phone className="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" />
@@ -235,13 +248,13 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
                       maxLength={10}
                       value={regMobile}
                       onChange={(e) => setRegMobile(e.target.value.replace(/\D/g, ''))}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                      className="w-full pl-11 pr-4 py-3 bg-forest-950/90 border border-emerald-500/30 rounded-2xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1.5 font-mono">
                     Age *
                   </label>
                   <div className="relative">
@@ -254,7 +267,7 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
                       placeholder="Age in years"
                       value={age}
                       onChange={(e) => setAge(e.target.value === '' ? '' : Number(e.target.value))}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                      className="w-full pl-11 pr-4 py-3 bg-forest-950/90 border border-emerald-500/30 rounded-2xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
                     />
                   </div>
                 </div>
@@ -262,7 +275,7 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1.5 font-mono">
                     Place / Native City *
                   </label>
                   <div className="relative">
@@ -273,31 +286,31 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
                       placeholder="e.g. Kannur, Thalassery"
                       value={place}
                       onChange={(e) => setPlace(e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                      className="w-full pl-11 pr-4 py-3 bg-forest-950/90 border border-emerald-500/30 rounded-2xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1.5 font-mono">
                     Gender
                   </label>
                   <select
                     value={gender}
                     onChange={(e) => setGender(e.target.value)}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                    className="w-full px-4 py-3 bg-forest-950/90 border border-emerald-500/30 rounded-2xl text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
                   >
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Other">Other</option>
+                    <option value="Male" className="bg-forest-950 text-white">Male</option>
+                    <option value="Female" className="bg-forest-950 text-white">Female</option>
+                    <option value="Other" className="bg-forest-950 text-white">Other</option>
                   </select>
                 </div>
               </div>
 
               {/* Password Setting & Confirmation */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-emerald-900/50">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1.5 font-mono">
                     Set Password *
                   </label>
                   <div className="relative">
@@ -308,13 +321,13 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
                       placeholder="Minimum 6 characters"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                      className="w-full pl-11 pr-4 py-3 bg-forest-950/90 border border-emerald-500/30 rounded-2xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1.5 font-mono">
                     Confirm Password Twice *
                   </label>
                   <div className="relative">
@@ -325,7 +338,7 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
                       placeholder="Repeat exact password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                      className="w-full pl-11 pr-4 py-3 bg-forest-950/90 border border-emerald-500/30 rounded-2xl text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition"
                     />
                   </div>
                 </div>
@@ -335,7 +348,7 @@ export const PatientAuth: React.FC<Props> = ({ onAuthSuccess }) => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md shadow-teal-600/20 hover:shadow-lg transition flex items-center justify-center space-x-2 text-sm disabled:opacity-50"
+                  className="w-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold py-3.5 px-4 rounded-2xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition flex items-center justify-center space-x-2 text-sm disabled:opacity-50"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>{isSubmitting ? 'Registering...' : 'Complete Registration & Set Password'}</span>

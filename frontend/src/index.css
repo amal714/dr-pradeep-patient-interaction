@@ -3,7 +3,106 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-slate-50 text-slate-900 font-sans antialiased selection:bg-teal-500 selection:text-white;
+  html {
+    scroll-behavior: smooth;
   }
+
+  body {
+    @apply bg-[#03170f] text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white min-h-screen;
+    background-image: 
+      radial-gradient(at 15% 15%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+      radial-gradient(at 85% 80%, rgba(5, 150, 105, 0.06) 0px, transparent 55%),
+      radial-gradient(at 50% 50%, rgba(4, 34, 22, 0.4) 0px, transparent 80%);
+  }
+
+  /* Custom World-Class Scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #02130c;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0d4a32;
+    border-radius: 4px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #156d4b;
+  }
+}
+
+@layer utilities {
+  .bg-glass-dark {
+    background: rgba(4, 30, 20, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .bg-glass-card {
+    background: linear-gradient(135deg, rgba(8, 44, 30, 0.75) 0%, rgba(4, 26, 17, 0.85) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .border-emerald-subtle {
+    border-color: rgba(16, 185, 129, 0.18);
+  }
+
+  .border-emerald-glow {
+    border-color: rgba(52, 211, 153, 0.35);
+    box-shadow: 0 0 15px -3px rgba(16, 185, 129, 0.15);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 12px rgba(52, 211, 153, 0.4);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+  }
+
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0.5rem));
+  }
+}
+
+/* Animations for Kidney Art & Medical Vascular Visualization */
+@keyframes renalFiltrationPulse {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -80;
+    opacity: 0.6;
+  }
+}
+
+.animate-renal-flow {
+  stroke-dasharray: 6 10;
+  animation: renalFiltrationPulse 4s linear infinite;
+}
+
+.animate-renal-flow-reverse {
+  stroke-dasharray: 6 10;
+  animation: renalFiltrationPulse 4s linear infinite reverse;
+}
+
+@keyframes gentleOrganBreath {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.018);
+  }
+}
+
+.animate-organ-breath {
+  animation: gentleOrganBreath 5.5s ease-in-out infinite;
+  transform-origin: center;
 }

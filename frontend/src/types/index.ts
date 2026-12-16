@@ -86,3 +86,34 @@ export interface ApiResponse<T = any> {
   message: string;
   data?: T;
 }
+
+export interface AiChatMessage {
+  id: string;
+  role: 'user' | 'model';
+  content: string;
+  timestamp: string;
+  isEmergency?: boolean;
+  emergencyMessage?: string;
+  disclaimer?: string;
+  suggestedFollowUps?: string[];
+}
+
+export interface AiConcernRequest {
+  prompt: string;
+  history?: Array<{
+    role: string;
+    content: string;
+  }>;
+  patientAge?: number;
+  patientGender?: string;
+  knownCondition?: string;
+}
+
+export interface AiConcernResponse {
+  reply: string;
+  disclaimer: string;
+  emergency: boolean;
+  emergencyMessage?: string;
+  suggestedFollowUps: string[];
+}
+

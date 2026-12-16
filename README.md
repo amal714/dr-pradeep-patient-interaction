@@ -46,6 +46,12 @@ A dedicated patient interaction and practice management platform for **Dr. Prade
    - In-depth Review & Respond modal to draft and deliver clinical advice to patients.
    - **Admin Password Reset Tool:** Enables the doctor/clinic administrator to reset passwords for patients who reach out after forgetting their credentials.
 
+5. **"Clear Your Concerns" (Generative AI Assistant):**
+   - Instant 24/7 AI-powered health guidance powered by the **Google Gemini Free API** (`gemini-1.5-flash`).
+   - Nephrology clinical guardrails formulated for Dr. Pradeep V.R.'s practice (Creatinine/eGFR guidance, low-potassium/low-sodium renal diets, dialysis care, edema warnings).
+   - Acute emergency detection (red-flag symptoms like severe breathlessness, chest pain, anuria) with immediate hospital emergency casualty dial links.
+   - 1-click clinical escalation: transfer questions and AI summaries directly into a formal doctor inquiry.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -53,6 +59,7 @@ A dedicated patient interaction and practice management platform for **Dr. Prade
 | Layer | Technologies |
 | :--- | :--- |
 | **Backend** | Spring Boot 3.3.4, Java 17, Spring Data JPA, Spring Security 6, JJWT 0.12.6, SpringDoc OpenAPI 2.6 |
+| **AI Layer** | Google Gemini Free API (`gemini-1.5-flash`), RestClient integration, clinical prompt guardrails |
 | **Caching Layer** | Redis 7 (Production / Docker) / In-Memory Cache (Local Dev & Test) via Spring Cache |
 | **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, Lucide Icons, Axios |
 | **Database** | In-Memory H2 (Local dev & test) / PostgreSQL 16 (Production & Docker) |

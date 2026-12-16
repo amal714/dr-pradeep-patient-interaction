@@ -7,9 +7,14 @@ import {
   Shield,
   MessageSquare,
   Sparkles,
-  MapPin
+  HeartPulse,
+  GraduationCap,
+  Stethoscope,
+  Microscope,
+  PhoneCall
 } from 'lucide-react';
 import { CenterCard } from '../components/CenterCard';
+import { KidneyArt } from '../components/KidneyArt';
 import type { CenterInfo } from '../types';
 
 interface Props {
@@ -25,7 +30,7 @@ export const Home: React.FC<Props> = ({ setActiveTab }) => {
       phoneNumbers: ["+91 497 662 1000", "+91 497 282 5555"],
       email: "info.mimsknr@asterhospital.com",
       websiteUrl: "https://www.asterhospitals.in/doctors/aster-mims-kannur/dr-pradeep-v-r",
-      timingNote: "Daily Consultations & Renal Inpatient Care",
+      timingNote: "Daily Consultations, Dialysis Unit & ICU Care",
       googleMapsQuery: "Aster MIMS Kannur"
     },
     {
@@ -62,145 +67,189 @@ export const Home: React.FC<Props> = ({ setActiveTab }) => {
   const specialties = [
     {
       title: "Chronic Kidney Disease (CKD)",
-      desc: "Comprehensive staging, dietary guidance, progression retard strategies, and patient education."
+      desc: "Comprehensive staging, dietary guidance, progression-delaying pharmacology, and long-term renal preservation.",
+      icon: Activity
     },
     {
       title: "Glomerular & Proteinuria Diseases",
-      desc: "Diagnosis and modern management of Nephrotic syndrome, Lupus nephritis, and glomerulonephritis."
+      desc: "Accurate diagnosis and targeted management of Nephrotic syndrome, Lupus nephritis, and glomerulonephritis.",
+      icon: Microscope
     },
     {
-      title: "Dialysis Supervision",
-      desc: "Advanced Hemodialysis prescription, vascular access monitoring, and peritoneal dialysis care."
+      title: "Hemodialysis & Peritoneal Dialysis",
+      desc: "Advanced dialysis prescriptions, vascular access monitoring (AV Fistula), fluid kinetics, and home PD care.",
+      icon: HeartPulse
     },
     {
-      title: "Critical Care Nephrology",
-      desc: "Management of acute kidney injury (AKI), ICU electrolyte disorders, and continuous renal replacement."
+      title: "Critical Care Nephrology & AKI",
+      desc: "Urgent management of Acute Kidney Injury, severe electrolyte disorders (hyperkalemia), and continuous CRRT in ICU.",
+      icon: Shield
     },
     {
-      title: "Hypertension & Diabetic Kidney Care",
-      desc: "Tight BP control, prevention of diabetic microvascular damage, and organ preservation."
+      title: "Resistant Hypertension & Diabetic Nephropathy",
+      desc: "Renoprotective blood pressure titration, prevention of diabetic microvascular decline, and urinary microalbumin checks.",
+      icon: Stethoscope
     },
     {
-      title: "Second Opinions & Online Follow-up",
-      desc: "Reviewing creatinine values, urine reports, and providing clinical guidance for long-term health."
+      title: "Direct Online Follow-up & Lab Reviews",
+      desc: "Continuous review of serum creatinine, urea, eGFR trends, and patient-specific medical advice between visits.",
+      icon: MessageSquare
     }
   ];
 
   return (
-    <div className="space-y-20 pb-20">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-teal-900 via-slate-900 to-slate-950 text-white pt-16 pb-24 px-4 sm:px-6 lg:px-8">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(20,184,166,0.15),transparent_60%)]"></div>
-        <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div className="space-y-12 sm:space-y-20 pb-28 md:pb-24">
+      
+      {/* Hero Section - Mobile First Layout */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#021810] via-forest-900 to-forest-950 text-white pt-6 sm:pt-12 pb-12 sm:pb-20 px-4 sm:px-6 lg:px-8 border-b border-emerald-900/40">
+        
+        {/* Ambient Kidney Art Watermark */}
+        <KidneyArt
+          variant="ambient-background"
+          className="absolute -right-20 -top-20 w-[600px] h-[550px] pointer-events-none opacity-15"
+        />
+
+        {/* Radial ambient glow */}
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div className="relative max-w-7xl mx-auto flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Hero text */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center space-x-2 bg-teal-500/10 border border-teal-500/30 text-teal-300 px-3.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-sm">
-              <Sparkles className="w-3.5 h-3.5" />
+          <div className="w-full lg:col-span-7 space-y-5 sm:space-y-6 order-2 lg:order-1">
+            <div className="inline-flex items-center space-x-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 px-3.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
               <span>Consultant Nephrologist • Kidney Specialist</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-              Compassionate Kidney Care &amp; Direct Patient Interaction
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.18] sm:leading-[1.15]">
+              Compassionate <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-200">Kidney Care</span> &amp; Direct Patient Interaction
             </h1>
 
-            <p className="text-lg text-slate-300 leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-lg text-emerald-100/80 leading-relaxed max-w-2xl">
               Welcome to the direct clinical interaction portal of <strong className="text-white font-semibold">Dr. Pradeep V.R.</strong> 
-              Submit your kidney health queries, symptom details, and receive professional medical advice directly from the doctor.
+              Submit your kidney queries, symptom reports, and creatinine values for direct, verified clinical advice.
             </p>
 
-            {/* Doctor Credentials Pill */}
-            <div className="p-4 bg-slate-800/80 border border-slate-700/80 rounded-2xl backdrop-blur-sm space-y-2">
-              <div className="flex items-center space-x-2 text-teal-400 font-semibold text-sm">
-                <Award className="w-4 h-4" />
-                <span>Premier Medical Credentials</span>
+            {/* Doctor Credentials & GMC Calicut Badge */}
+            <div className="p-4 sm:p-5 bg-forest-950/80 border border-emerald-500/30 rounded-2xl backdrop-blur-md shadow-lg space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2 text-emerald-300 font-bold text-xs sm:text-sm">
+                  <Award className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>Triple-Degree Calicut Medical College</span>
+                </div>
+                <span className="text-[9px] sm:text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold">
+                  MBBS • MD • DM
+                </span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-300">
-                <strong className="text-white">MBBS • MD (General Medicine) • DM (Nephrology)</strong>
+              <p className="text-xs sm:text-sm text-slate-200">
+                <strong className="text-white font-semibold">MBBS • MD (General Medicine) • DM (Nephrology)</strong>
               </p>
-              <p className="text-xs text-amber-300/90 font-medium">
-                ★ Govt Medical College Calicut for all 3 degrees (MBBS, MD, DM)
+              <p className="text-[11px] sm:text-xs text-amber-300/90 font-medium flex items-center space-x-1.5">
+                <GraduationCap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>All 3 Degrees from Government Medical College Calicut</span>
               </p>
             </div>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            {/* CTAs - Mobile Thumb-Optimized (Full width on small screens) */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <button
-                onClick={() => setActiveTab('patient')}
-                className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-teal-500/25 hover:shadow-teal-500/40 transition transform hover:-translate-y-0.5 flex items-center space-x-2 text-sm"
+                onClick={() => setActiveTab('concerns')}
+                className="w-full sm:w-auto bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-extrabold px-6 py-4 sm:py-3.5 rounded-2xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition transform active:scale-98 flex items-center justify-center space-x-2 text-sm min-h-[48px]"
               >
-                <MessageSquare className="w-4 h-4" />
-                <span>Start Patient Consultation</span>
+                <Sparkles className="w-4 h-4 text-slate-950" />
+                <span>Clear Your Concerns (AI)</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </button>
 
               <button
-                onClick={() => setActiveTab('centers')}
-                className="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3.5 rounded-xl border border-slate-700 transition flex items-center space-x-2 text-sm"
+                onClick={() => setActiveTab('patient')}
+                className="w-full sm:w-auto bg-forest-900 hover:bg-forest-850 text-white font-bold px-6 py-4 sm:py-3.5 rounded-2xl border border-emerald-500/40 hover:border-emerald-400 transition flex items-center justify-center space-x-2 text-sm shadow-md min-h-[48px]"
               >
-                <MapPin className="w-4 h-4 text-teal-400" />
-                <span>View Practice Centers</span>
+                <MessageSquare className="w-4 h-4 text-emerald-400" />
+                <span>Patient Portal</span>
               </button>
 
               <a
-                href="https://www.facebook.com/pradeep.vr.77/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-slate-400 hover:text-white p-3.5 rounded-xl bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 transition"
-                title="Dr. Pradeep's Facebook Profile"
+                href="tel:+914976621000"
+                className="w-full sm:w-auto bg-forest-950 hover:bg-forest-900 text-emerald-300 hover:text-white font-semibold px-5 py-4 sm:py-3.5 rounded-2xl border border-emerald-800/80 transition flex items-center justify-center space-x-2 text-sm min-h-[48px]"
               >
-                <svg className="w-5 h-5 text-blue-400 fill-current" viewBox="0 0 24 24">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
+                <PhoneCall className="w-4 h-4 text-emerald-400" />
+                <span>Call Aster MIMS Desk</span>
               </a>
             </div>
           </div>
 
-          {/* Hero Card / Practice Highlights */}
-          <div className="lg:col-span-5">
-            <div className="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl relative">
-              <div className="space-y-4">
-                <div className="flex items-center space-x-3 pb-4 border-b border-slate-700">
-                  <div className="w-12 h-12 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-xl">
-                    VR
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-white text-lg">Dr. Pradeep V.R.</h3>
-                    <p className="text-xs text-teal-400">Consultant Nephrologist</p>
-                    <p className="text-[11px] text-slate-400">Kannur &amp; Thalassery, Kerala</p>
+          {/* Hero Spotlight: Doctor's Photo Showcase - 100% CLEAR & UNOBSTRUCTED */}
+          <div className="w-full max-w-md mx-auto lg:max-w-none lg:col-span-5 order-1 lg:order-2">
+            <div className="relative group">
+              {/* Outer Ambient Glow Ring */}
+              <div className="absolute -inset-1.5 bg-gradient-to-tr from-emerald-500/40 via-teal-400/30 to-emerald-600/40 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-700"></div>
+
+              {/* Main Container Card */}
+              <div className="relative rounded-3xl bg-forest-900/90 border border-emerald-400/40 p-4 sm:p-5 shadow-2xl backdrop-blur-xl">
+                
+                {/* Doctor Portrait Frame - Pure, Clean, Zero Obscuring Overlays */}
+                <div className="relative rounded-2xl overflow-hidden border border-emerald-500/30 shadow-xl bg-forest-950 aspect-[4/5] sm:aspect-square">
+                  <img
+                    src="/dr-pradeep.jpg"
+                    alt="Dr. Pradeep V.R. - Consultant Nephrologist"
+                    className="w-full h-full object-cover object-top transition duration-700 group-hover:scale-102"
+                  />
+
+                  {/* Tiny sleek pill in sky corner only - completely safe from face */}
+                  <div className="absolute top-2.5 left-2.5 bg-forest-950/90 border border-emerald-400/40 backdrop-blur-md px-3 py-1 rounded-full flex items-center space-x-1.5 text-xs text-white shadow-md">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span className="font-semibold text-[11px]">Direct Patient Interaction</span>
                   </div>
                 </div>
 
-                <div className="space-y-3 pt-2 text-xs text-slate-300">
-                  <div className="flex items-start space-x-3 p-3 rounded-xl bg-slate-900/60 border border-slate-700/50">
-                    <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+                {/* Doctor Identity & Affiliations - Cleanly BELOW Photo, Nothing Obscuring Chin or Stethoscope */}
+                <div className="mt-3.5 p-3.5 sm:p-4 rounded-2xl bg-forest-950/90 border border-emerald-500/25 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
                     <div>
-                      <p className="font-semibold text-white">Primary Centre: Aster MIMS Kannur</p>
-                      <p className="text-slate-400 mt-0.5">Comprehensive in-patient, intensive care &amp; dialysis unit</p>
+                      <h3 className="font-extrabold text-white text-lg sm:text-xl leading-tight">Dr. Pradeep V.R.</h3>
+                      <p className="text-xs text-emerald-300 font-semibold mt-0.5">Consultant Nephrologist (Kidney Specialist)</p>
                     </div>
+                    <span className="text-[10px] font-mono uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-2.5 py-1 rounded-lg shrink-0 font-bold">
+                      Aster MIMS
+                    </span>
                   </div>
 
-                  <div className="flex items-start space-x-3 p-3 rounded-xl bg-slate-900/60 border border-slate-700/50">
-                    <CheckCircle2 className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-white">HNC Hospitals (Weekly Schedule)</p>
-                      <p className="text-slate-400 mt-0.5">Outpatient consultation once or twice a week</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start space-x-3 p-3 rounded-xl bg-slate-900/60 border border-slate-700/50">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-white">Tely Medical Centre &amp; Prabha Poly Clinic</p>
-                      <p className="text-slate-400 mt-0.5">Dedicated clinic consultations in Thalassery &amp; Koothuparamba</p>
-                    </div>
+                  <div className="pt-2 border-t border-emerald-900/50 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                    <span className="text-amber-300 font-medium text-[11px] sm:text-xs">
+                      ★ Govt Medical College Calicut Alumnus
+                    </span>
+                    <span className="text-emerald-400 font-mono text-[11px]">
+                      MBBS • MD • DM
+                    </span>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-700/70 flex items-center justify-between text-xs text-slate-400">
-                  <span>Online Query Response Portal</span>
-                  <span className="text-teal-400 font-medium">Active &amp; Secure</span>
+                {/* Sub-card: Mini Renal Badge */}
+                <div className="mt-3 pt-3 border-t border-emerald-900/50">
+                  <KidneyArt variant="hero-badge" />
                 </div>
+
+                {/* Practice Footprint Strip - Touch friendly */}
+                <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] text-slate-300">
+                  <div className="flex items-center space-x-1.5 p-2 rounded-xl bg-forest-950/60 border border-emerald-500/15">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="truncate">Aster MIMS Kannur</span>
+                  </div>
+                  <div className="flex items-center space-x-1.5 p-2 rounded-xl bg-forest-950/60 border border-emerald-500/15">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="truncate">HNC Hospitals</span>
+                  </div>
+                  <div className="flex items-center space-x-1.5 p-2 rounded-xl bg-forest-950/60 border border-emerald-500/15">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="truncate">Tely Medical Centre</span>
+                  </div>
+                  <div className="flex items-center space-x-1.5 p-2 rounded-xl bg-forest-950/60 border border-emerald-500/15">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span className="truncate">Prabha Poly Clinic</span>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
@@ -208,96 +257,174 @@ export const Home: React.FC<Props> = ({ setActiveTab }) => {
         </div>
       </section>
 
-      {/* About & Medical Training Section */}
+      {/* Classy Interactive Kidney Anatomy Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8 space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
-              Doctor Background &amp; Training
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-              Comprehensive Training at Govt Medical College Calicut
-            </h2>
-            <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-              Dr. Pradeep V.R. completed all three of his medical degrees —
-              <strong className="text-slate-900"> MBBS, MD (General Medicine), and DM (Nephrology)</strong> — at 
-              <strong className="text-slate-900"> Government Medical College Calicut</strong>.
-              This rigorous tenure at North Kerala's premier tertiary care institution equipped him with deep expertise in managing complex renal diseases, hemodialysis, and emergency nephrology care.
-            </p>
-            <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-              He is committed to guiding patients with transparent, evidence-based recommendations, ensuring that each patient and family understands their kidney condition and treatment pathways.
-            </p>
+        <KidneyArt variant="showcase" interactive={true} />
+      </section>
+
+      {/* About Dr. Pradeep & Medical Training Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-gradient-to-br from-forest-900/90 via-forest-950 to-slate-950 rounded-3xl border border-emerald-500/30 p-6 sm:p-12 shadow-2xl backdrop-blur-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          {/* Doctor Portrait in About - Clear & Unobstructed */}
+          <div className="lg:col-span-4 flex flex-col items-center sm:items-start space-y-3">
+            <div className="relative w-48 h-56 sm:w-56 sm:h-64 rounded-3xl overflow-hidden border-2 border-emerald-400 shadow-xl shadow-emerald-950/60 bg-forest-950">
+              <img
+                src="/dr-pradeep.jpg"
+                alt="Dr. Pradeep V.R. - Calicut Medical College Nephrologist"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+
+            <div className="w-full text-center sm:text-left space-y-1">
+              <span className="text-xs font-bold text-amber-400 uppercase tracking-wider font-mono">
+                Triple Calicut GMC Alumnus
+              </span>
+              <p className="text-xs text-slate-300">
+                15+ years of dedicated clinical nephrology, dialysis care, and critical renal medicine.
+              </p>
+            </div>
           </div>
 
-          <div className="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
-            <div className="flex items-center space-x-3">
-              <Shield className="w-8 h-8 text-teal-600" />
-              <div>
-                <h4 className="font-bold text-slate-900 text-sm">Govt Medical College Calicut</h4>
-                <p className="text-xs text-slate-500">All 3 Degrees</p>
+          <div className="lg:col-span-8 space-y-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 px-3.5 py-1.5 rounded-full border border-emerald-400/30">
+              Doctor Background &amp; Rigorous Academic Training
+            </span>
+            
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Unmatched Clinical Heritage at Govt Medical College Calicut
+            </h2>
+
+            <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
+              Dr. Pradeep V.R. achieved all three of his landmark medical degrees —
+              <strong className="text-white"> MBBS, MD (General Medicine), and DM (Nephrology)</strong> — at the renowned 
+              <strong className="text-white"> Government Medical College Calicut</strong>.
+              This premier government tertiary hospital serves millions across North Kerala, providing rigorous exposure to complex glomerulonephritis, severe Acute Kidney Injury, peritoneal &amp; hemodialysis, and renal critical care.
+            </p>
+
+            <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
+              Known for his approachable demeanour and clinical precision, Dr. Pradeep believes in transparent doctor-patient communication. Patients can track their kidney health metrics, understand their creatinine &amp; eGFR trajectories, and receive direct clinical guidance without fear.
+            </p>
+
+            {/* Academic Credentials Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
+              <div className="p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/25">
+                <span className="text-[10px] uppercase font-bold text-emerald-400 font-mono">Undergraduate</span>
+                <p className="font-bold text-white text-sm">MBBS</p>
+                <p className="text-xs text-slate-400">Govt Medical College Calicut</p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-forest-950/80 border border-emerald-500/25">
+                <span className="text-[10px] uppercase font-bold text-emerald-400 font-mono">Postgraduate</span>
+                <p className="font-bold text-white text-sm">MD (General Medicine)</p>
+                <p className="text-xs text-slate-400">Govt Medical College Calicut</p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-forest-950/80 border border-amber-500/30">
+                <span className="text-[10px] uppercase font-bold text-amber-400 font-mono">Super-Specialty</span>
+                <p className="font-bold text-amber-200 text-sm">DM (Nephrology)</p>
+                <p className="text-xs text-slate-400">Govt Medical College Calicut</p>
               </div>
             </div>
-            <ul className="text-xs text-slate-700 space-y-2.5 font-medium">
-              <li className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>MBBS — Govt Medical College Calicut</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>MD General Medicine — Govt Medical College Calicut</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <span>DM Nephrology — Govt Medical College Calicut</span>
-              </li>
-            </ul>
           </div>
+
         </div>
       </section>
 
       {/* Specialties Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12 space-y-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 px-3.5 py-1.5 rounded-full border border-emerald-400/30">
             Clinical Care Areas
           </span>
-          <h2 className="text-3xl font-bold text-slate-900">Nephrology &amp; Kidney Care Services</h2>
-          <p className="text-sm text-slate-600">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Nephrology &amp; Kidney Care Services</h2>
+          <p className="text-xs sm:text-sm text-slate-300">
             Dedicated care pathways for early detection, prevention, and advanced treatment of kidney ailments.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {specialties.map((item, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-2xl border border-slate-200 p-6 hover:border-teal-300 hover:shadow-md transition"
-            >
-              <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-4">
-                <Activity className="w-5 h-5" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+          {specialties.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={index}
+                className="bg-forest-900/75 border border-emerald-500/20 hover:border-emerald-400/50 rounded-3xl p-5 sm:p-7 transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-forest-950/40 backdrop-blur-xl group"
+              >
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 flex items-center justify-center mb-4 group-hover:scale-105 group-hover:bg-emerald-500 group-hover:text-slate-950 transition duration-300">
+                  <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                </div>
+                <h3 className="text-base sm:text-lg font-bold text-white mb-1.5 sm:mb-2 group-hover:text-emerald-300 transition">{item.title}</h3>
+                <p className="text-xs text-slate-300 leading-relaxed">{item.desc}</p>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Featured AI Section: Clear Your Concerns */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-gradient-to-r from-forest-950 via-forest-900 to-emerald-950 rounded-3xl p-6 sm:p-12 text-white shadow-2xl relative overflow-hidden border border-emerald-500/30 backdrop-blur-xl">
+          <div className="absolute right-0 top-0 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+          
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="inline-flex items-center space-x-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-sm">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Immediate Guidance • Powered by Google Gemini</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Clear Your Concerns Instantly
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
+                Have immediate questions about high creatinine levels, urine protein reports, fluid retention, dialysis care, or renal diets? Get instant, medically informed answers tailored to Dr. Pradeep V.R.'s nephrology practice, 24/7.
+              </p>
+              
+              <div className="flex flex-wrap gap-2 pt-2">
+                <span className="text-xs bg-forest-950/80 px-3 py-1.5 rounded-xl border border-emerald-500/30 text-emerald-200">
+                  ✓ Serum Creatinine &amp; eGFR guidance
+                </span>
+                <span className="text-xs bg-forest-950/80 px-3 py-1.5 rounded-xl border border-emerald-500/30 text-emerald-200">
+                  ✓ Low Potassium &amp; Renal Diet Tips
+                </span>
+                <span className="text-xs bg-forest-950/80 px-3 py-1.5 rounded-xl border border-emerald-500/30 text-emerald-200">
+                  ✓ Dialysis Precautions &amp; Fistula Care
+                </span>
+              </div>
             </div>
-          ))}
+
+            <div className="lg:col-span-4 flex flex-col justify-center items-stretch lg:items-end gap-3 pt-2 lg:pt-0">
+              <button
+                onClick={() => setActiveTab('concerns')}
+                className="w-full bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-slate-950 font-extrabold px-6 py-4 rounded-2xl shadow-lg shadow-emerald-500/30 transition transform active:scale-98 flex items-center justify-center space-x-2 text-sm min-h-[48px]"
+              >
+                <Sparkles className="w-4 h-4 text-slate-950" />
+                <span>Open "Clear Your Concerns"</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <p className="text-[11px] text-emerald-300/70 text-center lg:text-right font-medium">
+                Free for all patients &amp; visitors. No waiting time.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Consultation Centers Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-4">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 px-3.5 py-1.5 rounded-full border border-emerald-400/30">
               Consultation Schedule
             </span>
-            <h2 className="text-3xl font-bold text-slate-900 mt-2">Where Dr. Pradeep Practices</h2>
-            <p className="text-sm text-slate-600 mt-1">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">Where Dr. Pradeep Practices</h2>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">
               Serving patients across Kannur, Thalassery, Koothuparamba, and Mattannur.
             </p>
           </div>
           <button
             onClick={() => setActiveTab('centers')}
-            className="text-sm font-semibold text-teal-700 hover:text-teal-800 inline-flex items-center space-x-1"
+            className="w-full sm:w-auto text-xs sm:text-sm font-bold text-emerald-300 hover:text-emerald-200 inline-flex items-center justify-center space-x-1.5 bg-forest-900/80 px-4 py-2.5 rounded-xl border border-emerald-500/30 transition min-h-[44px]"
           >
             <span>View All Center Details</span>
             <ArrowRight className="w-4 h-4" />
@@ -313,56 +440,56 @@ export const Home: React.FC<Props> = ({ setActiveTab }) => {
 
       {/* How Patient Interaction Works */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-slate-900 to-teal-950 rounded-3xl p-8 sm:p-12 text-white">
-          <div className="max-w-2xl mb-10 space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-teal-300 bg-teal-900/50 px-3 py-1 rounded-full border border-teal-700">
+        <div className="bg-gradient-to-br from-forest-950 via-forest-900 to-[#021810] rounded-3xl p-6 sm:p-12 text-white border border-emerald-500/30 shadow-2xl backdrop-blur-xl">
+          <div className="max-w-2xl mb-8 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 px-3.5 py-1.5 rounded-full border border-emerald-400/30">
               How It Works
             </span>
-            <h2 className="text-3xl font-bold">3 Simple Steps for Patient Interaction</h2>
-            <p className="text-sm text-slate-300">
+            <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">3 Simple Steps for Patient Interaction</h2>
+            <p className="text-xs sm:text-sm text-slate-300">
               Get clinical guidance directly from Dr. Pradeep V.R. without waiting in crowded queues.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-3">
-              <div className="w-10 h-10 rounded-full bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center text-lg">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+            <div className="p-5 sm:p-6 rounded-2xl bg-forest-950/80 border border-emerald-500/20 backdrop-blur-md space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-400 to-teal-300 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow-md shadow-emerald-500/20">
                 1
               </div>
-              <h3 className="font-bold text-lg">Quick Registration</h3>
+              <h3 className="font-bold text-base sm:text-lg text-white">Quick Registration</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Register using your mobile number, age, place, and password. Confirm password twice and keep it safe!
+                Register with your mobile number, age, place, and password. Confirm password twice and keep it safe!
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-3">
-              <div className="w-10 h-10 rounded-full bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center text-lg">
+            <div className="p-5 sm:p-6 rounded-2xl bg-forest-950/80 border border-emerald-500/20 backdrop-blur-md space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-400 to-teal-300 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow-md shadow-emerald-500/20">
                 2
               </div>
-              <h3 className="font-bold text-lg">Explain Your Concern</h3>
+              <h3 className="font-bold text-base sm:text-lg text-white">Explain Your Concern</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Type out your symptoms, medical history, creatinine values, or medication questions via text.
+                Type out your symptoms, medical history, creatinine values, or medication questions directly.
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm space-y-3">
-              <div className="w-10 h-10 rounded-full bg-teal-500 text-slate-950 font-extrabold flex items-center justify-center text-lg">
+            <div className="p-5 sm:p-6 rounded-2xl bg-forest-950/80 border border-emerald-500/20 backdrop-blur-md space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-400 to-teal-300 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow-md shadow-emerald-500/20">
                 3
               </div>
-              <h3 className="font-bold text-lg">Doctor Reviews &amp; Responds</h3>
+              <h3 className="font-bold text-base sm:text-lg text-white">Doctor Reviews &amp; Responds</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Dr. Pradeep reviews your query in the clinical portal and provides written medical guidance.
               </p>
             </div>
           </div>
 
-          <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap justify-between items-center gap-4">
-            <p className="text-xs text-slate-400">
+          <div className="mt-8 pt-6 border-t border-emerald-900/50 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+            <p className="text-xs text-slate-400 text-center sm:text-left">
               * Note: Please remember your login password. Contact clinic admin if reset assistance is needed.
             </p>
             <button
               onClick={() => setActiveTab('patient')}
-              className="bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold px-6 py-3 rounded-xl transition text-sm flex items-center space-x-2"
+              className="w-full sm:w-auto bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl transition text-sm flex items-center justify-center space-x-2 shadow-lg shadow-emerald-500/20 min-h-[48px]"
             >
               <span>Go to Patient Portal</span>
               <ArrowRight className="w-4 h-4" />
@@ -370,6 +497,7 @@ export const Home: React.FC<Props> = ({ setActiveTab }) => {
           </div>
         </div>
       </section>
+
     </div>
   );
 };

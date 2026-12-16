@@ -10,6 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -81,5 +82,44 @@ public class AuthControllerTest {
                         .content(objectMapper.writeValueAsString(register)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.success").value(false));
+    }
+
+    @Test
+    void testUnauthenticatedAndForbiddenSecurityResponses() throws Exception {
+        mockMvc.perform(get("/api/queries/my"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.success").value(false))
+                .andExpect(jsonPath("$.status").value(401));
+
+        // Login as patient and attempt doctor-only endpoint -> 403 Forbidden
+        RegisterRequest register = new RegisterRequest();
+        register.setName("Security Check Patient");
+        register.setMobileNumber("9847999888");
+        register.setPassword("secret123");
+        register.setConfirmPassword("secret123");
+        register.setAge(30);
+        register.setPlace("Kannur");
+
+        String registerBody = mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(register)))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+
+        String patientToken = objectMapper.readTree(registerBody).path("data").path("token").asText();
+
+        mockMvc.perform(get("/api/doctor/stats")
+                        .header("Authorization", "Bearer " + patientToken))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.success").value(false))
+                .andExpect(jsonPath("$.status").value(403));
+
+        // Duplicate mobile registration -> 409 Conflict
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(register)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.success").value(false))
+                .andExpect(jsonPath("$.status").value(409));
     }
 }

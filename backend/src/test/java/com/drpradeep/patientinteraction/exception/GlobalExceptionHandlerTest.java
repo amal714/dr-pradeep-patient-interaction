@@ -1,17 +1,26 @@
 package com.drpradeep.patientinteraction.exception;
 
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.Path;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.LockedException;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+
+import java.util.Set;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -153,6 +162,25 @@ class GlobalExceptionHandlerTest {
                 .andExpect(jsonPath("$.message").value("An unexpected internal error occurred. Please try again later."));
     }
 
+    @Test
+    @DisplayName("Should return 401 for AuthenticationException, 404 for NoResourceFoundException, and 400 for ConstraintViolationException")
+    void handleAuthNoResourceAndConstraintViolation() throws Exception {
+        mockMvc.perform(get("/test/auth-error"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.status").value(401))
+                .andExpect(jsonPath("$.message").value("Authentication failed"));
+
+        mockMvc.perform(get("/test/no-resource"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.message").value("The requested endpoint does not exist"));
+
+        mockMvc.perform(get("/test/constraint"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.validationErrors.mobile").value("Must be 10 digits"));
+    }
+
     @RestController
     @RequestMapping("/test")
     static class DummyController {
@@ -206,6 +234,27 @@ class GlobalExceptionHandlerTest {
         @GetMapping("/boom")
         public void boom() {
             throw new IllegalStateException("Sensitive internal stack detail");
+        }
+
+        @GetMapping("/auth-error")
+        public void authError() {
+            throw new LockedException("Account locked");
+        }
+
+        @GetMapping("/no-resource")
+        public void noResource() throws NoResourceFoundException {
+            throw new NoResourceFoundException(HttpMethod.GET, "/test/no-resource");
+        }
+
+        @GetMapping("/constraint")
+        @SuppressWarnings("unchecked")
+        public void constraint() {
+            ConstraintViolation<Object> violation = Mockito.mock(ConstraintViolation.class);
+            Path path = Mockito.mock(Path.class);
+            Mockito.when(path.toString()).thenReturn("mobile");
+            Mockito.when(violation.getPropertyPath()).thenReturn(path);
+            Mockito.when(violation.getMessage()).thenReturn("Must be 10 digits");
+            throw new ConstraintViolationException(Set.of(violation));
         }
     }
 

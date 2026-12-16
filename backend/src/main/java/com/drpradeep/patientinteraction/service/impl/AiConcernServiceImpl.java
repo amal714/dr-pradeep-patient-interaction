@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
@@ -47,8 +48,13 @@ public class AiConcernServiceImpl implements AiConcernService {
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
 
+    @Autowired
     public AiConcernServiceImpl(ObjectMapper objectMapper) {
-        this.restClient = RestClient.builder().build();
+        this(objectMapper, RestClient.builder().build());
+    }
+
+    public AiConcernServiceImpl(ObjectMapper objectMapper, RestClient restClient) {
+        this.restClient = restClient;
         this.objectMapper = objectMapper;
     }
 

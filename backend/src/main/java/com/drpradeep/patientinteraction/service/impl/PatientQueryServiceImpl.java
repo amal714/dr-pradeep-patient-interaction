@@ -10,6 +10,7 @@ import com.drpradeep.patientinteraction.entity.User;
 import com.drpradeep.patientinteraction.exception.ForbiddenException;
 import com.drpradeep.patientinteraction.exception.ResourceNotFoundException;
 import com.drpradeep.patientinteraction.repository.PatientQueryRepository;
+import com.drpradeep.patientinteraction.service.ClinicTelemetryService;
 import com.drpradeep.patientinteraction.service.PatientQueryService;
 import com.drpradeep.patientinteraction.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,11 +28,17 @@ public class PatientQueryServiceImpl implements PatientQueryService {
 
     private final PatientQueryRepository queryRepository;
     private final UserService userService;
+    private ClinicTelemetryService telemetryService;
 
     @Autowired
     public PatientQueryServiceImpl(PatientQueryRepository queryRepository, UserService userService) {
         this.queryRepository = queryRepository;
         this.userService = userService;
+    }
+
+    @Autowired(required = false)
+    public void setTelemetryService(ClinicTelemetryService telemetryService) {
+        this.telemetryService = telemetryService;
     }
 
     @Override
@@ -54,6 +61,9 @@ public class PatientQueryServiceImpl implements PatientQueryService {
         query.setCurrentMedications(request.getCurrentMedications() != null ? request.getCurrentMedications().trim() : null);
 
         PatientQuery saved = queryRepository.save(query);
+        if (telemetryService != null) {
+            telemetryService.recordQuerySubmittedAsync(saved.getId(), currentUser.getName());
+        }
         return mapToDto(saved);
     }
 

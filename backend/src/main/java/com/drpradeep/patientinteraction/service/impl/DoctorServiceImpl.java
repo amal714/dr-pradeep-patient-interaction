@@ -15,6 +15,7 @@ import com.drpradeep.patientinteraction.exception.ResourceNotFoundException;
 import com.drpradeep.patientinteraction.repository.PatientQueryRepository;
 import com.drpradeep.patientinteraction.repository.QueryResponseRepository;
 import com.drpradeep.patientinteraction.repository.UserRepository;
+import com.drpradeep.patientinteraction.service.ClinicTelemetryService;
 import com.drpradeep.patientinteraction.service.DoctorService;
 import com.drpradeep.patientinteraction.service.PatientQueryService;
 import com.drpradeep.patientinteraction.service.UserService;
@@ -36,6 +37,7 @@ public class DoctorServiceImpl implements DoctorService {
     private final UserRepository userRepository;
     private final UserService userService;
     private final PatientQueryService patientQueryService;
+    private ClinicTelemetryService telemetryService;
 
     @Autowired
     public DoctorServiceImpl(PatientQueryRepository queryRepository,
@@ -48,6 +50,11 @@ public class DoctorServiceImpl implements DoctorService {
         this.userRepository = userRepository;
         this.userService = userService;
         this.patientQueryService = patientQueryService;
+    }
+
+    @Autowired(required = false)
+    public void setTelemetryService(ClinicTelemetryService telemetryService) {
+        this.telemetryService = telemetryService;
     }
 
     @Override
@@ -89,6 +96,9 @@ public class DoctorServiceImpl implements DoctorService {
         query.setStatus(QueryStatus.ANSWERED);
         query.getResponses().add(response);
         PatientQuery updated = queryRepository.save(query);
+        if (telemetryService != null) {
+            telemetryService.recordDoctorResponseAsync(updated.getId(), doctor.getName());
+        }
 
         return patientQueryService.mapToDto(updated);
     }

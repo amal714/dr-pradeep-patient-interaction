@@ -5,9 +5,11 @@ import com.drpradeep.patientinteraction.dto.AiConcernResponse;
 import com.drpradeep.patientinteraction.dto.ApiResponse;
 import com.drpradeep.patientinteraction.entity.User;
 import com.drpradeep.patientinteraction.service.AiConcernService;
+import com.drpradeep.patientinteraction.service.AiRateLimiter;
 import com.drpradeep.patientinteraction.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,11 +28,19 @@ public class AiConcernController {
 
     private final AiConcernService aiConcernService;
     private final UserService userService;
+    private final AiRateLimiter aiRateLimiter;
+
+    public AiConcernController(AiConcernService aiConcernService, UserService userService) {
+        this(aiConcernService, userService, null);
+    }
 
     @Autowired
-    public AiConcernController(AiConcernService aiConcernService, UserService userService) {
+    public AiConcernController(AiConcernService aiConcernService,
+                               UserService userService,
+                               AiRateLimiter aiRateLimiter) {
         this.aiConcernService = aiConcernService;
         this.userService = userService;
+        this.aiRateLimiter = aiRateLimiter;
     }
 
     @GetMapping("/public/ai/diagnostics")
@@ -42,7 +52,11 @@ public class AiConcernController {
 
     @PostMapping("/public/ai/clear-concerns")
     @Operation(summary = "Ask a question to Clear Your Concerns (Public)")
-    public ResponseEntity<ApiResponse> askPublicConcern(@Valid @RequestBody AiConcernRequest request) {
+    public ResponseEntity<ApiResponse> askPublicConcern(@Valid @RequestBody AiConcernRequest request,
+                                                        HttpServletRequest httpRequest) {
+        if (aiRateLimiter != null) {
+            aiRateLimiter.checkAllowed(httpRequest != null ? httpRequest.getRemoteAddr() : "anonymous");
+        }
         AiConcernResponse response = aiConcernService.processConcern(request);
         return ResponseEntity.ok(ApiResponse.ok("Guidance generated successfully", response));
     }

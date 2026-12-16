@@ -4,17 +4,23 @@ import com.drpradeep.patientinteraction.dto.AiChatMessageDto;
 import com.drpradeep.patientinteraction.dto.AiConcernRequest;
 import com.drpradeep.patientinteraction.dto.AiConcernResponse;
 import com.drpradeep.patientinteraction.service.AiConcernService;
+import com.drpradeep.patientinteraction.service.ClinicTelemetryService;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ForkJoinPool;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class AiConcernServiceImpl implements AiConcernService {
@@ -47,15 +53,36 @@ public class AiConcernServiceImpl implements AiConcernService {
 
     private final RestClient restClient;
     private final ObjectMapper objectMapper;
+    private final ExecutorService taskExecutor;
+    private final ClinicTelemetryService telemetryService;
 
     @Autowired
+    public AiConcernServiceImpl(ObjectMapper objectMapper,
+                                @Qualifier("clinicTaskExecutor") ExecutorService taskExecutor,
+                                ClinicTelemetryService telemetryService) {
+        this(objectMapper, RestClient.builder().build(), taskExecutor, telemetryService);
+    }
+
     public AiConcernServiceImpl(ObjectMapper objectMapper) {
-        this(objectMapper, RestClient.builder().build());
+        this(objectMapper, RestClient.builder().build(), ForkJoinPool.commonPool(),
+                new ClinicTelemetryService(ForkJoinPool.commonPool()));
     }
 
     public AiConcernServiceImpl(ObjectMapper objectMapper, RestClient restClient) {
+        this(objectMapper, restClient, ForkJoinPool.commonPool(),
+                new ClinicTelemetryService(ForkJoinPool.commonPool()));
+    }
+
+    public AiConcernServiceImpl(ObjectMapper objectMapper,
+                                RestClient restClient,
+                                ExecutorService taskExecutor,
+                                ClinicTelemetryService telemetryService) {
         this.restClient = restClient;
         this.objectMapper = objectMapper;
+        this.taskExecutor = taskExecutor != null ? taskExecutor : ForkJoinPool.commonPool();
+        this.telemetryService = telemetryService != null
+                ? telemetryService
+                : new ClinicTelemetryService(this.taskExecutor);
     }
 
     @Override
@@ -67,6 +94,7 @@ public class AiConcernServiceImpl implements AiConcernService {
 
         if (apiKey == null || apiKey.trim().isEmpty() || apiKey.trim().equals("YOUR_GEMINI_API_KEY")) {
             logger.warn("GEMINI_API_KEY is not configured in backend environment.");
+            telemetryService.recordAiConcernEventAsync(isEmergency, false, "unconfigured");
             String keyMissingMessage = """
                     ⚠️ **AI Service Notice: Google Gemini API Key Missing**
 
@@ -89,6 +117,7 @@ public class AiConcernServiceImpl implements AiConcernService {
 
         try {
             String aiAnswer = callGeminiApi(prompt, request);
+            telemetryService.recordAiConcernEventAsync(isEmergency, true, modelName);
             return new AiConcernResponse(
                     aiAnswer,
                     DEFAULT_DISCLAIMER,
@@ -97,6 +126,7 @@ public class AiConcernServiceImpl implements AiConcernService {
                     suggestedFollowUps
             );
         } catch (Exception ex) {
+            telemetryService.recordAiConcernEventAsync(isEmergency, false, modelName);
             String errorDetail = buildDetailedErrorMessage(ex);
             logger.error("Failed to query Gemini API. Returning diagnostic error response: {}", ex.getMessage());
 
@@ -182,9 +212,35 @@ public class AiConcernServiceImpl implements AiConcernService {
         if (!keyPresent) {
             diag.put("status", "CONFIG_REQUIRED");
             diag.put("message", "GEMINI_API_KEY is missing or empty. In IntelliJ IDEA: Run -> Edit Configurations -> Environment variables -> GEMINI_API_KEY=your_key");
+            diag.put("telemetry", telemetryService.getSnapshot());
             return diag;
         }
 
+        CompletableFuture<Map<String, Object>> googleCheckFuture = CompletableFuture.supplyAsync(
+                this::probeGoogleModels, taskExecutor
+        );
+        CompletableFuture<Map<String, Object>> telemetryFuture = CompletableFuture.supplyAsync(
+                telemetryService::getSnapshot, taskExecutor
+        );
+
+        try {
+            CompletableFuture.allOf(googleCheckFuture, telemetryFuture).get(10, TimeUnit.SECONDS);
+            diag.putAll(googleCheckFuture.join());
+            diag.put("telemetry", telemetryFuture.join());
+        } catch (Exception ex) {
+            if (ex instanceof InterruptedException) {
+                Thread.currentThread().interrupt();
+            }
+            diag.put("status", "DIAGNOSTICS_TIMEOUT_OR_ERROR");
+            diag.put("errorMessage", ex.getMessage());
+            diag.put("telemetry", telemetryService.getSnapshot());
+        }
+
+        return diag;
+    }
+
+    private Map<String, Object> probeGoogleModels() {
+        Map<String, Object> result = new LinkedHashMap<>();
         try {
             String listUrl = "https://generativelanguage.googleapis.com/v1beta/models?key=" + apiKey.trim();
             String responseJson = restClient.get()
@@ -201,24 +257,23 @@ public class AiConcernServiceImpl implements AiConcernService {
                     availableModels.add(m.path("name").asText());
                 }
             }
-            diag.put("status", "SUCCESS");
-            diag.put("googleConnection", "SUCCESSFUL");
-            diag.put("totalModelsFound", availableModels.size());
-            diag.put("availableModels", availableModels);
+            result.put("status", "SUCCESS");
+            result.put("googleConnection", "SUCCESSFUL");
+            result.put("totalModelsFound", availableModels.size());
+            result.put("availableModels", availableModels);
         } catch (Exception ex) {
-            diag.put("status", "GOOGLE_API_ERROR");
-            diag.put("errorMessage", ex.getMessage());
+            result.put("status", "GOOGLE_API_ERROR");
+            result.put("errorMessage", ex.getMessage());
             if (ex instanceof org.springframework.web.client.HttpStatusCodeException httpEx) {
-                diag.put("httpStatus", httpEx.getStatusCode().value());
+                result.put("httpStatus", httpEx.getStatusCode().value());
                 try {
-                    diag.put("googleResponseBody", objectMapper.readTree(httpEx.getResponseBodyAsString()));
+                    result.put("googleResponseBody", objectMapper.readTree(httpEx.getResponseBodyAsString()));
                 } catch (Exception ignored) {
-                    diag.put("googleResponseBody", httpEx.getResponseBodyAsString());
+                    result.put("googleResponseBody", httpEx.getResponseBodyAsString());
                 }
             }
         }
-
-        return diag;
+        return result;
     }
 
 

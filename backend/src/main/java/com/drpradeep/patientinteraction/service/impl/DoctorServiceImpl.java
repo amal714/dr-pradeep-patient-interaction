@@ -10,7 +10,7 @@ import com.drpradeep.patientinteraction.entity.QueryResponse;
 import com.drpradeep.patientinteraction.entity.QueryStatus;
 import com.drpradeep.patientinteraction.entity.Role;
 import com.drpradeep.patientinteraction.entity.User;
-import com.drpradeep.patientinteraction.exception.BadRequestException;
+import com.drpradeep.patientinteraction.exception.ForbiddenException;
 import com.drpradeep.patientinteraction.exception.ResourceNotFoundException;
 import com.drpradeep.patientinteraction.repository.PatientQueryRepository;
 import com.drpradeep.patientinteraction.repository.QueryResponseRepository;
@@ -72,7 +72,7 @@ public class DoctorServiceImpl implements DoctorService {
     public PatientQueryDto respondToQuery(Long queryId, DoctorReplyRequest request) {
         User doctor = userService.getCurrentUser();
         if (doctor.getRole() != Role.ROLE_DOCTOR_ADMIN) {
-            throw new BadRequestException("Only Doctor Administrator can respond to patient queries.");
+            throw new ForbiddenException("Only Doctor Administrator can respond to patient queries.");
         }
 
         PatientQuery query = queryRepository.findById(queryId)

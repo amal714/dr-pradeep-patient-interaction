@@ -9,6 +9,8 @@ import com.drpradeep.patientinteraction.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +21,8 @@ import java.util.Map;
 @RequestMapping("/api")
 @Tag(name = "Clear Your Concerns (AI)", description = "Endpoints for AI-powered patient nephrology guidance using Gemini")
 public class AiConcernController {
+
+    private static final Logger logger = LoggerFactory.getLogger(AiConcernController.class);
 
     private final AiConcernService aiConcernService;
     private final UserService userService;
@@ -56,8 +60,8 @@ public class AiConcernController {
                     request.setPatientGender(currentUser.getGender());
                 }
             }
-        } catch (Exception ignored) {
-            // Proceed even if user details cannot be resolved
+        } catch (Exception ex) {
+            logger.debug("Optional patient demographic context could not be resolved: {}", ex.getMessage());
         }
 
         AiConcernResponse response = aiConcernService.processConcern(request);

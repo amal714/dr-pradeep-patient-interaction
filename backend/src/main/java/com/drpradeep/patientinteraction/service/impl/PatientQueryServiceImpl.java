@@ -7,7 +7,7 @@ import com.drpradeep.patientinteraction.dto.QuerySubmitRequest;
 import com.drpradeep.patientinteraction.entity.PatientQuery;
 import com.drpradeep.patientinteraction.entity.Role;
 import com.drpradeep.patientinteraction.entity.User;
-import com.drpradeep.patientinteraction.exception.BadRequestException;
+import com.drpradeep.patientinteraction.exception.ForbiddenException;
 import com.drpradeep.patientinteraction.exception.ResourceNotFoundException;
 import com.drpradeep.patientinteraction.repository.PatientQueryRepository;
 import com.drpradeep.patientinteraction.service.PatientQueryService;
@@ -43,7 +43,7 @@ public class PatientQueryServiceImpl implements PatientQueryService {
     public PatientQueryDto submitQuery(QuerySubmitRequest request) {
         User currentUser = userService.getCurrentUser();
         if (currentUser.getRole() != Role.ROLE_PATIENT) {
-            throw new BadRequestException("Only registered patients can submit medical queries.");
+            throw new ForbiddenException("Only registered patients can submit medical queries.");
         }
 
         PatientQuery query = new PatientQuery();
@@ -75,7 +75,7 @@ public class PatientQueryServiceImpl implements PatientQueryService {
         User currentUser = userService.getCurrentUser();
         // Allow if doctor admin or the owner patient
         if (currentUser.getRole() != Role.ROLE_DOCTOR_ADMIN && !query.getPatient().getId().equals(currentUser.getId())) {
-            throw new BadRequestException("You do not have permission to view this query.");
+            throw new ForbiddenException("You do not have permission to view this query.");
         }
 
         return mapToDto(query);

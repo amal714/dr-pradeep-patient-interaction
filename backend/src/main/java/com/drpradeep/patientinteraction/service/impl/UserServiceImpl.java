@@ -7,6 +7,8 @@ import com.drpradeep.patientinteraction.dto.RegisterRequest;
 import com.drpradeep.patientinteraction.entity.Role;
 import com.drpradeep.patientinteraction.entity.User;
 import com.drpradeep.patientinteraction.exception.BadRequestException;
+import com.drpradeep.patientinteraction.exception.DuplicateResourceException;
+import com.drpradeep.patientinteraction.exception.ForbiddenException;
 import com.drpradeep.patientinteraction.exception.ResourceNotFoundException;
 import com.drpradeep.patientinteraction.repository.UserRepository;
 import com.drpradeep.patientinteraction.security.JwtUtils;
@@ -49,8 +51,8 @@ public class UserServiceImpl implements UserService {
             throw new BadRequestException("Passwords do not match");
         }
 
-        if (userRepository.existsByMobileNumber(request.getMobileNumber())) {
-            throw new BadRequestException("Mobile number is already registered. Please login instead.");
+        if (userRepository.existsByMobileNumber(request.getMobileNumber().trim())) {
+            throw new DuplicateResourceException("Mobile number is already registered. Please login instead.");
         }
 
         User user = new User();
@@ -127,7 +129,7 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new ResourceNotFoundException("Patient not found with mobile number: " + mobileNumber));
 
         if (patient.getRole() != Role.ROLE_PATIENT) {
-            throw new BadRequestException("Can only reset password for patient accounts");
+            throw new ForbiddenException("Can only reset password for patient accounts");
         }
 
         patient.setPassword(passwordEncoder.encode(newPassword));

@@ -6,10 +6,14 @@ import com.fasterxml.jackson.databind.jsontype.impl.LaissezFaireSubTypeValidator
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.cache.Cache;
+import org.springframework.cache.CacheManager;
 import org.springframework.cache.annotation.CachingConfigurer;
 import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
 import org.springframework.cache.interceptor.CacheErrorHandler;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -26,6 +30,7 @@ import java.util.Map;
 
 @Configuration
 @EnableCaching
+@ConditionalOnClass({RedisConnectionFactory.class, RedisCacheManager.class})
 public class RedisCacheConfig implements CachingConfigurer {
 
     private static final Logger logger = LoggerFactory.getLogger(RedisCacheConfig.class);
@@ -66,6 +71,7 @@ public class RedisCacheConfig implements CachingConfigurer {
 
     @Bean
     @ConditionalOnProperty(name = "spring.cache.type", havingValue = "redis")
+    @ConditionalOnMissingBean(CacheManager.class)
     public RedisCacheManager redisCacheManager(RedisConnectionFactory connectionFactory) {
         ObjectMapper objectMapper = new ObjectMapper();
         objectMapper.registerModule(new JavaTimeModule());
@@ -98,5 +104,18 @@ public class RedisCacheConfig implements CachingConfigurer {
                 .cacheDefaults(defaultConfig)
                 .withInitialCacheConfigurations(cacheConfigs)
                 .build();
+    }
+
+    @Bean
+    @ConditionalOnProperty(name = "spring.cache.type", havingValue = "simple", matchIfMissing = true)
+    @ConditionalOnMissingBean(CacheManager.class)
+    public CacheManager simpleCacheManager() {
+        logger.info("Initializing in-memory ConcurrentMapCacheManager (spring.cache.type=simple)");
+        return new ConcurrentMapCacheManager(
+                CACHE_DOCTOR_INFO,
+                CACHE_DOCTOR_STATS,
+                CACHE_PATIENT_QUERIES,
+                CACHE_SINGLE_QUERY
+        );
     }
 }

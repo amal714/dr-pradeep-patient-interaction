@@ -15,6 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.lang.Nullable;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -37,7 +38,7 @@ public class AiConcernController {
     @Autowired
     public AiConcernController(AiConcernService aiConcernService,
                                UserService userService,
-                               AiRateLimiter aiRateLimiter) {
+                               @Nullable AiRateLimiter aiRateLimiter) {
         this.aiConcernService = aiConcernService;
         this.userService = userService;
         this.aiRateLimiter = aiRateLimiter;

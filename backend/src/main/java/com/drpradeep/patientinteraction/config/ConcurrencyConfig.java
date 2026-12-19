@@ -3,6 +3,9 @@ package com.drpradeep.patientinteraction.config;
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,6 +13,8 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Configuration
+@ConditionalOnClass({ThreadPoolExecutor.class, ScheduledExecutorService.class})
+@ConditionalOnProperty(name = "app.concurrency.enabled", havingValue = "true", matchIfMissing = true)
 public class ConcurrencyConfig {
 
     private static final Logger logger = LoggerFactory.getLogger(ConcurrencyConfig.class);
@@ -18,6 +23,7 @@ public class ConcurrencyConfig {
     private ScheduledExecutorService clinicScheduledExecutor;
 
     @Bean(name = "clinicTaskExecutor")
+    @ConditionalOnMissingBean(name = "clinicTaskExecutor")
     public ExecutorService clinicTaskExecutor() {
         ThreadFactory namedThreadFactory = new ThreadFactory() {
             private final AtomicInteger threadNumber = new AtomicInteger(1);
@@ -43,6 +49,7 @@ public class ConcurrencyConfig {
     }
 
     @Bean(name = "clinicScheduledExecutor")
+    @ConditionalOnMissingBean(name = "clinicScheduledExecutor")
     public ScheduledExecutorService clinicScheduledExecutor() {
         ThreadFactory scheduledFactory = new ThreadFactory() {
             private final AtomicInteger threadNumber = new AtomicInteger(1);

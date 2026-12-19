@@ -9,6 +9,7 @@ import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.locks.ReentrantLock;
 
 @Service
 public class ClinicTelemetryService {
@@ -26,7 +27,8 @@ public class ClinicTelemetryService {
     private final AtomicLong doctorResponsesDelivered = new AtomicLong(0);
 
     private final ConcurrentHashMap<String, AtomicLong> modelSuccessCounts = new ConcurrentHashMap<>();
-    private final ConcurrentLinkedDeque<String> recentAuditEvents = new ConcurrentLinkedDeque<>();
+    private final Deque<String> recentAuditEvents = new ArrayDeque<>();
+    private final ReentrantLock auditEventsLock = new ReentrantLock();
 
     public ClinicTelemetryService(@Qualifier("clinicTaskExecutor") ExecutorService taskExecutor) {
         this.taskExecutor = taskExecutor;
@@ -66,9 +68,14 @@ public class ClinicTelemetryService {
     private CompletableFuture<Void> dispatchAuditEventAsync(String eventSummary) {
         return CompletableFuture.runAsync(() -> {
             String entry = Instant.now() + " [" + Thread.currentThread().getName() + "] " + eventSummary;
-            recentAuditEvents.addFirst(entry);
-            while (recentAuditEvents.size() > MAX_RECENT_EVENTS) {
-                recentAuditEvents.pollLast();
+            auditEventsLock.lock();
+            try {
+                recentAuditEvents.addFirst(entry);
+                while (recentAuditEvents.size() > MAX_RECENT_EVENTS) {
+                    recentAuditEvents.removeLast();
+                }
+            } finally {
+                auditEventsLock.unlock();
             }
             logger.debug("Async clinic audit recorded: {}", entry);
         }, taskExecutor);
@@ -86,7 +93,12 @@ public class ClinicTelemetryService {
         Map<String, Long> perModelUsage = new LinkedHashMap<>();
         modelSuccessCounts.forEach((model, count) -> perModelUsage.put(model, count.get()));
         snapshot.put("modelSuccessCounts", perModelUsage);
-        snapshot.put("recentEventsCount", recentAuditEvents.size());
+        auditEventsLock.lock();
+        try {
+            snapshot.put("recentEventsCount", recentAuditEvents.size());
+        } finally {
+            auditEventsLock.unlock();
+        }
 
         if (taskExecutor instanceof ThreadPoolExecutor pool) {
             Map<String, Object> poolStats = new LinkedHashMap<>();
@@ -102,6 +114,11 @@ public class ClinicTelemetryService {
     }
 
     public List<String> getRecentAuditEvents() {
-        return new ArrayList<>(recentAuditEvents);
+        auditEventsLock.lock();
+        try {
+            return new ArrayList<>(recentAuditEvents);
+        } finally {
+            auditEventsLock.unlock();
+        }
     }
 }
